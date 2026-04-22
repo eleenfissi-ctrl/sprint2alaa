@@ -1,0 +1,42 @@
+<div class="container">
+  <div>
+    <h2>Ajouter un Parfum :</h2>
+  </div>
+  <form>
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>ID Parfum</label>
+      <input type="text" [(ngModel)]="newParfum.idParfum"
+             name="idParfum" class="form-control">
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Nom Parfum</label>
+      <input type="text" [(ngModel)]="newParfum.nomParfum"
+             name="nomParfum" class="form-control">
+    </div>
+    <div class="col-sm-2 col-md-2 col-lg-2">
+      <label>Prix Parfum</label>
+      <input type="text" [(ngModel)]="newParfum.prixParfum"
+             name="prixParfum" class="form-control">
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+      <label>Date Creation</label>
+      <input type="text" [(ngModel)]="newParfum.dateCreation"
+             name="dateCreation" class="form-control">
+    </div>
+    <div class="col-sm-4 col-md-4 col-lg-4">
+     <label>Genre</label>
+     <select class="form-control form-control-lg" id="idGenre" name="idGenre"
+      [(ngModel)]="newIdGenre">
+      @for(genre of genres; track genre.idGenre){
+     <option [value]="genre.idGenre"> {{genre.nomGenre}} </option>
+     }
+    </select>
+    </div>
+    <div class="col-sm-12 col-md-12 col-lg-12 mt-2">
+     
+      <button type="button" (click)="addParfum()" class="btn btn-primary">
+        Ajouter
+      </button>
+    </div>
+  </form>
+</div>
